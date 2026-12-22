@@ -1,0 +1,21 @@
+name: build
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup update stable
+      - run: cargo test --release -p aftertone-core
+      - run: ./scripts/build.ps1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Aftertone-windows
+          path: dist/
